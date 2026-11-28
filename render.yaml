@@ -1,0 +1,42 @@
+# Render Blueprint: deploys the API (Node web service) and the website (static site).
+# Put this file in the ROOT of your GitHub repo, next to the "server" and "client" folders.
+services:
+  # ---------- Backend API ----------
+  - type: web
+    name: dripkarma-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true        # Render creates a random secret for you
+      - key: MONGO_URI
+        sync: false                # you type this in the Render dashboard
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: CLIENT_URL
+        sync: false                # your website URL, e.g. https://dripkarma-site.onrender.com
+
+  # ---------- Frontend website ----------
+  - type: web
+    name: dripkarma-site
+    runtime: static
+    rootDir: client
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: VITE_API_URL
+        sync: false                # your API URL, e.g. https://dripkarma-api.onrender.com
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
