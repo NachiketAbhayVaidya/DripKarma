@@ -1,19 +1,11 @@
-const router = require("express").Router();
+﻿const router = require("express").Router();
+const Cart = require("../models/Cart");
 const Product = require("../models/Product");
 const { admin } = require("../middleware/auth");
-
-router.get("/", async (_, res) => res.json(await Product.find().sort({ createdAt: 1 })));
-
-router.post("/", admin, async (req, res) => {
-  try {
-    const { type, name, price, description, color, mode, image } = req.body;
-    res.status(201).json(await Product.create({ type, name, price, description, color, mode, image }));
-  } catch (e) { res.status(400).json({ error: e.message }); }
-});
-
-router.delete("/:id", admin, async (req, res) => {
-  await Product.findByIdAndDelete(req.params.id);
-  res.json({ ok: true });
-});
-
+const FIELDS = ["type", "name", "price", "description", "color", "mode", "image"];
+const clean = (body) => Object.fromEntries(FIELDS.filter((key) => body[key] !== undefined).map((key) => [key, key === "price" ? Number(body[key]) : body[key]]));
+router.get("/", async (_, res) => res.json(await Product.find().sort({ createdAt: -1 })));
+router.post("/", admin, async (req, res) => { try { res.status(201).json(await Product.create(clean(req.body))); } catch (error) { res.status(400).json({ error: error.message }); } });
+router.put("/:id", admin, async (req, res) => { try { const product = await Product.findByIdAndUpdate(req.params.id, clean(req.body), { new: true, runValidators: true }); return product ? res.json(product) : res.status(404).json({ error: "Product not found" }); } catch (error) { return res.status(400).json({ error: error.message }); } });
+router.delete("/:id", admin, async (req, res) => { const product = await Product.findByIdAndDelete(req.params.id); if (!product) return res.status(404).json({ error: "Product not found" }); await Cart.updateMany({}, { $pull: { items: { product: product._id } } }); res.json({ ok: true }); });
 module.exports = router;
