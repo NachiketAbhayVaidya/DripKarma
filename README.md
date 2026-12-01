@@ -80,6 +80,14 @@ dk-mern/
 └── README.md
 ```
 
-## Screenshot
+## Screenshots
 
-<!-- Add the project screenshot here when available. -->
+<img width="956" height="435" alt="image" src="https://github.com/user-attachments/assets/add3326c-04e7-4990-907c-152dc1782f1c" />
+
+<img width="957" height="436" alt="image" src="https://github.com/user-attachments/assets/9c78568d-d2fe-4ae4-b7aa-a8b82b230cd7" />
+
+<img width="959" height="434" alt="image" src="https://github.com/user-attachments/assets/ecb5e11a-356f-45ff-9e81-d7e069cca130" />
+
+
+
+
