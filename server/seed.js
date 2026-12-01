@@ -1,15 +1,57 @@
-// Fills the database with the six starter pieces. Run: npm run seed  (add --reset to wipe first)
+// Fills an empty database with T-shirts and hoodies. Run: npm run seed  (add --reset to wipe first)
 require("dotenv").config();
 const mongoose = require("mongoose");
 const Product = require("./models/Product");
 
 const data = [
-  { type: "tee", name: "Boxy Tee", price: 1490, color: "#d4ff3a", description: "240 GSM cotton with a dropped shoulder. Heavy enough to hold its shape." },
-  { type: "hood", name: "Heavy Hoodie", price: 3200, color: "#ff5a36", description: "Brushed fleece, double-layer hood and a deep pouch pocket." },
-  { type: "cargo", name: "Cargo Trousers", price: 2900, color: "#b9a8ff", description: "Relaxed taper with roomy side pockets and a soft twill finish." },
-  { type: "bomber", name: "Bomber Jacket", price: 5400, color: "#7dd3c0", description: "Water-resistant shell, ribbed hem and a matte zip." },
-  { type: "shoe", name: "Court Sneakers", price: 3800, color: "#ffd23f", description: "Cushioned sole, clean leather upper, goes with everything here." },
-  { type: "cap", name: "Dad Cap", price: 990, color: "#ff8fb1", description: "Six-panel washed cotton with an adjustable strap." },
+  {
+    type: "tee",
+    name: "Boxy Tee",
+    price: 1490,
+    color: "#e8e7e3",
+    description: "Heavyweight cotton with a relaxed, everyday fit.",
+    image: "https://images.unsplash.com/photo-1627225924765-552d49cf47ad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    mode: "keep",
+    imageCredit: "Bao Bao on Unsplash",
+    imageCreditUrl: "https://unsplash.com/@baobao_2411?utm_source=dripkarma&utm_medium=referral",
+    placement: "rail",
+  },
+  {
+    type: "tee",
+    name: "Graphic Tee",
+    price: 1690,
+    color: "#e8e7e3",
+    description: "A clean relaxed-fit tee in soft cotton.",
+    image: "https://images.unsplash.com/photo-1616006897093-5e4635c0de35?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    mode: "keep",
+    imageCredit: "The Graphic Space on Unsplash",
+    imageCreditUrl: "https://unsplash.com/@thegraphicspace?utm_source=dripkarma&utm_medium=referral",
+    placement: "cards",
+  },
+  {
+    type: "hood",
+    name: "Core Hoodie",
+    price: 3200,
+    color: "#f0efed",
+    description: "A soft fleece hoodie with an easy oversized fit.",
+    image: "https://images.unsplash.com/photo-1620799140188-3b2a02fd9a77?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    mode: "keep",
+    imageCredit: "Mediamodifier on Unsplash",
+    imageCreditUrl: "https://unsplash.com/@mediamodifier?utm_source=dripkarma&utm_medium=referral",
+    placement: "rail",
+  },
+  {
+    type: "hood",
+    name: "Studio Hoodie",
+    price: 3490,
+    color: "#a9a9a9",
+    description: "A heavyweight layer in a relaxed fit.",
+    image: "https://images.unsplash.com/photo-1564557287817-3785e38ec1f5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&q=80&w=400",
+    mode: "keep",
+    imageCredit: "The Ian on Unsplash",
+    imageCreditUrl: "https://unsplash.com/@theian20?utm_source=dripkarma&utm_medium=referral",
+    placement: "cards",
+  },
 ];
 
 (async () => {

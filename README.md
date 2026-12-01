@@ -1,146 +1,85 @@
-# DripKarma: Online Clothing Store (MERN)
+# DripKarma
 
-A clothing brand website where products appear as rotating 3D cards that spin as you scroll. Customers can sign up, add items to a bag, place orders and pay by UPI QR code. The admin manages products, orders and the payment QR code.
+DripKarma is a full-stack apparel storefront for a T-shirt and hoodie brand. Customers can browse products, manage a shopping bag, and place orders. Store administrators manage the catalog, orders, and payment details.
+
+## Project Details
+
+- **Project type:** MERN e-commerce web application
+- **Catalog:** T-shirts and hoodies
+- **Payments:** UPI QR payment with manual transaction verification
+- **Data storage:** MongoDB
 
 ## Features
-- Rotating 3D product cards with smooth scrolling (GSAP + Lenis)
-- User sign up and login, plus a separate admin login (JWT, hashed passwords)
-- Cart CRUD: add, view, change quantity, remove, clear
-- Checkout with delivery details, then a payment screen with the admin's UPI QR code
-- Customer submits the UPI transaction ID (and an optional screenshot)
-- Admin dashboard:
-  - Orders: verify payments, mark Paid / Shipped / Delivered / Rejected / Cancelled
-  - Products: add or remove pieces (T-shirt, hoodie, trousers, jacket, sneakers, cap)
-  - Payment QR: upload the QR code image, UPI ID and payee name
-- Product photos can have their background removed automatically
-- All data (users, products, carts, orders, payment settings) is stored in MongoDB
 
-## Tech stack
-- Frontend: React (Vite), GSAP, Lenis
-- Backend: Node.js, Express
-- Database: MongoDB Atlas (Mongoose)
-- Auth: JWT + bcrypt
+- Product showcase with a new-and-trending rail and product cards
+- Product images, photo credits, size selection, and add-to-bag feedback
+- Customer registration, login, shopping bag, and order history
+- Checkout with delivery information and UPI payment details
+- Admin dashboard for products, orders, and payment settings
+- Legacy non-apparel catalog items are hidden from the storefront
 
-## Project structure
-```
+## Tools and Technologies
+
+| Area | Tools |
+| --- | --- |
+| Frontend | React, Vite, JavaScript, CSS |
+| Motion | GSAP, Lenis |
+| Backend | Node.js, Express |
+| Database | MongoDB, Mongoose |
+| Authentication | JSON Web Tokens (JWT), bcryptjs |
+| Development | npm, Git |
+
+## Directory Structure
+
+```text
 dk-mern/
-  server/
-    index.js, app.js        server start-up and routes setup
-    seed.js                 adds the 6 starter products
-    models/                 User, Product, Cart, Order, Setting
-    routes/                 auth, products, cart, orders, settings
-    middleware/auth.js      login and admin checks
-    .env.example
-  client/
-    src/                    App, Shop, Auth, Cart, Pay, Orders, Admin
-    .env.example
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   │   └── ui/
+│   │   │       └── product-rail-gallery.jsx
+│   │   ├── Admin.jsx
+│   │   ├── api.js
+│   │   ├── App.jsx
+│   │   ├── Auth.jsx
+│   │   ├── Cart.jsx
+│   │   ├── defaults.js
+│   │   ├── garments.js
+│   │   ├── main.jsx
+│   │   ├── Orders.jsx
+│   │   ├── Pay.jsx
+│   │   ├── Shop.jsx
+│   │   ├── styles.css
+│   │   └── tint.js
+│   ├── .env.example
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+├── server/
+│   ├── middleware/
+│   │   └── auth.js
+│   ├── models/
+│   │   ├── Cart.js
+│   │   ├── Order.js
+│   │   ├── Product.js
+│   │   ├── Setting.js
+│   │   └── User.js
+│   ├── routes/
+│   │   ├── auth.js
+│   │   ├── cart.js
+│   │   ├── orders.js
+│   │   ├── products.js
+│   │   └── settings.js
+│   ├── .env.example
+│   ├── app.js
+│   ├── index.js
+│   ├── package.json
+│   └── seed.js
+├── .gitignore
+├── render.yaml
+└── README.md
 ```
 
-## Requirements
-- Node.js 18 or newer (check with `node -v`)
-- A MongoDB database (free MongoDB Atlas cluster is fine)
+## Screenshot
 
-## Setup
-
-### 1. Database (MongoDB Atlas)
-1. Create a free cluster at https://cloud.mongodb.com
-2. Database Access: create a database user (username and password).
-3. Network Access: Add IP Address > Allow Access From Anywhere.
-4. Connect > Drivers: copy the connection string.
-
-### 2. Backend
-```
-cd server
-cp .env.example .env
-```
-(On Windows PowerShell use `copy .env.example .env`.)
-
-Open `server/.env` and fill it in:
-```
-PORT=5001
-MONGO_URI=mongodb+srv://USER:PASSWORD@cluster0.xxxxx.mongodb.net/dripkarma?retryWrites=true&w=majority
-JWT_SECRET=any-long-random-string
-ADMIN_EMAIL=admin@dripkarma.com
-ADMIN_PASSWORD=choose-a-strong-password
-CLIENT_URL=http://localhost:5173
-```
-Notes: replace USER and PASSWORD, remove any `< >` brackets, and keep `/dripkarma` before the `?`. Special characters in the password must be URL-encoded (`@` becomes `%40`).
-
-Then run:
-```
-npm install
-npm run seed
-npm run dev
-```
-You should see "Admin account ready" and "API running".
-
-### 3. Frontend (new terminal)
-```
-cd client
-cp .env.example .env
-npm install
-npm run dev
-```
-`client/.env` must contain: `VITE_API_URL=http://localhost:5001`
-
-Open http://localhost:5173
-
-After changing any `.env` file, stop that terminal (Ctrl+C) and start it again.
-
-## How to use
-
-### Admin
-1. Click Log in and use `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `server/.env`.
-2. Payment QR tab: upload your UPI QR image and click Save.
-3. Products tab: add or remove products.
-4. Orders tab: check each order's UPI transaction ID, then mark it Paid and later Shipped or Delivered.
-
-### Customer
-1. Sign up, choose a size, click Add to bag.
-2. Open Bag, enter delivery details, click Place order and pay.
-3. Scan the QR code, pay the exact amount, enter the UPI transaction ID, click I have paid.
-4. Follow the status under Orders.
-
-Payments are confirmed manually by the admin. This is not an automatic payment gateway.
-
-## API (all routes start with /api)
-| Area | Routes |
-|---|---|
-| Auth | POST /auth/register, POST /auth/login, GET /auth/me |
-| Products | GET /products (public), POST /products and DELETE /products/:id (admin) |
-| Cart (login required) | GET /cart, POST /cart, PUT /cart/:itemId, DELETE /cart/:itemId, DELETE /cart |
-| Orders | POST /orders, GET /orders/mine, POST /orders/:id/pay, GET /orders/admin/all (admin), PATCH /orders/admin/:id (admin) |
-| Settings | GET /settings/payment (public), PUT /settings/payment (admin) |
-
-## Deployment (free tier)
-1. Database: MongoDB Atlas (see Setup step 1).
-2. Backend on Render: New Web Service, connect the GitHub repo.
-   - Root Directory: `server`, Build Command: `npm install`, Start Command: `npm start`
-   - Environment variables: MONGO_URI, JWT_SECRET, ADMIN_EMAIL, ADMIN_PASSWORD, CLIENT_URL
-   - Run `npm run seed` once on your laptop (with the Atlas MONGO_URI in `server/.env`) to add the starter products.
-3. Frontend on Vercel: Import the repo.
-   - Root Directory: `client`, Framework: Vite
-   - Environment variable: `VITE_API_URL` = your Render URL (no trailing slash)
-4. Set `CLIENT_URL` on Render to your Vercel URL, then redeploy the backend.
-
-Render's free tier sleeps when idle, so the first load can take about 30 seconds.
-
-## Troubleshooting
-| Problem | Fix |
-|---|---|
-| `Missing ... in server/.env` | The `.env` file is incomplete or misnamed. It must be named exactly `.env` inside `server`. |
-| `querySrv EBADNAME` | `MONGO_URI` still has placeholder text like `<cluster>`. Use your real connection string. |
-| `Could not connect to any servers` or IP not whitelisted | Atlas > Network Access > Allow Access From Anywhere, wait a minute, restart the server. Also check the cluster isn't paused. |
-| `bad auth` / `Authentication failed` | Wrong database username or password in `MONGO_URI`. |
-| `Cannot find module` | Run `npm install` in that same folder (`server` and `client` each need it). |
-| Site shows "Demo mode" or "Unexpected response" | The frontend can't reach the backend. Check `VITE_API_URL` and that the backend is running on the same port. Restart the frontend after editing `.env`. |
-| `EADDRINUSE` | Another program uses the port. Change `PORT` in `server/.env` and `VITE_API_URL` in `client/.env`. |
-| Cannot log in as admin | Use the exact `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `server/.env`. The admin is created only after the server prints "Admin account ready". |
-
-## Security notes
-- Never share or commit `.env` files (they are in `.gitignore`).
-- Use a strong `ADMIN_PASSWORD` and a long random `JWT_SECRET`.
-- Images (products, QR code, screenshots) are stored in MongoDB as small base64 images.
-
-## Credits
-Built by Nachiket Vaidya as a college project for DripKarma.
+<!-- Add the project screenshot here when available. -->

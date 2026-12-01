@@ -26,12 +26,23 @@ export default function App() {
   const login = (token, u) => { localStorage.setItem("dk-token", token); setUser(u); setView(u.role === "admin" ? "admin" : "shop"); };
   const logout = () => { localStorage.removeItem("dk-token"); setUser(null); setView("shop"); };
   const add = async (p, size) => {
-    if (!user) return setView("auth");
-    if (user.role === "admin") return flash("Log in with a customer account to shop.");
+    if (!user) {
+      flash("Log in to add items to your bag.");
+      setView("auth");
+      return false;
+    }
+    if (user.role === "admin") {
+      flash("Log in with a customer account to shop.");
+      return false;
+    }
     try {
       setCart(await api("/cart", { method: "POST", body: JSON.stringify({ productId: p._id, size }) }));
       flash(`${p.name} (${size}) added to your bag`);
-    } catch (e) { flash(e.message); }
+      return true;
+    } catch (e) {
+      flash(e.message);
+      return false;
+    }
   };
   const count = cart.reduce((n, i) => n + i.qty, 0);
 

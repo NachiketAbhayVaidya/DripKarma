@@ -2,7 +2,7 @@
 const Cart = require("../models/Cart");
 const Product = require("../models/Product");
 const { admin } = require("../middleware/auth");
-const FIELDS = ["type", "name", "price", "description", "color", "mode", "image"];
+const FIELDS = ["type", "name", "price", "description", "color", "mode", "image", "imageCredit", "imageCreditUrl", "placement"];
 const clean = (body) => Object.fromEntries(FIELDS.filter((key) => body[key] !== undefined).map((key) => [key, key === "price" ? Number(body[key]) : body[key]]));
 router.get("/", async (_, res) => res.json(await Product.find().sort({ createdAt: -1 })));
 router.post("/", admin, async (req, res) => { try { res.status(201).json(await Product.create(clean(req.body))); } catch (error) { res.status(400).json({ error: error.message }); } });
